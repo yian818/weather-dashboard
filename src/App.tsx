@@ -1,8 +1,6 @@
 import React from 'react';
-import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
-  BarChart, Bar, ResponsiveContainer
-} from 'recharts';
+import WeatherChart from './components/WeatherChart';
+import WeatherCard from './components/WeatherCard';
 
 // 模拟天气数据
 const weatherData = [
@@ -53,53 +51,27 @@ function App() {
       
       <div className="weather-cards">
         {weatherCards.map((card, index) => (
-          <div key={index} className="weather-card">
-            <div className="card-icon">{card.icon}</div>
-            <h3>{card.title}</h3>
-            <div className="card-value">{card.value}</div>
-            <div className="card-description">{card.description}</div>
-          </div>
+          <WeatherCard
+            key={index}
+            title={card.title}
+            value={card.value}
+            icon={card.icon}
+            description={card.description}
+          />
         ))}
       </div>
       
       <div className="charts-container">
-        <div className="chart-wrapper">
-          <h2>温度趋势</h2>
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={weatherData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="day" />
-              <YAxis />
-              <Tooltip />
-              <Legend />
-              <Line 
-                type="monotone" 
-                dataKey="temperature" 
-                stroke="#ff7300" 
-                activeDot={{ r: 8 }} 
-                name="温度 (°C)"
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-        
-        <div className="chart-wrapper">
-          <h2>降水量</h2>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={weatherData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="day" />
-              <YAxis />
-              <Tooltip />
-              <Legend />
-              <Bar 
-                dataKey="precipitation" 
-                fill="#3b82f6" 
-                name="降水量 (mm)"
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+        <WeatherChart
+          data={weatherData}
+          type="temperature"
+          title="温度趋势"
+        />
+        <WeatherChart
+          data={weatherData}
+          type="precipitation"
+          title="降水量"
+        />
       </div>
     </div>
   );
